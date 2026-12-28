@@ -112,5 +112,6 @@
  "t_strep": "Xét nghiệm nhanh liên cầu khuẩn",
  "rxDed": "Khấu trừ riêng cho thuốc",
  "real": "Giá do hãng bảo hiểm công bố",
- "estimateReal": "Đây là ước tính, không phải hóa đơn hay cam kết bao trả. Giá Labcorp và Quest là giá hãng bảo hiểm của quý vị công bố tháng 12 năm 2026. Giá bệnh viện là số liệu toàn quốc của chương trình qua chủ lao động năm 2019. Hãy gọi số trên thẻ để xác nhận."
+ "estimateReal": "Đây là ước tính, không phải hóa đơn hay cam kết bao trả. Giá Labcorp và Quest là giá hãng bảo hiểm của quý vị công bố tháng 12 năm 2026. Giá bệnh viện là số liệu toàn quốc của chương trình qua chủ lao động năm 2019. Hãy gọi số trên thẻ để xác nhận.",
+ "morePlans": "Xem thêm chương trình"
 }

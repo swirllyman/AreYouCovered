@@ -112,5 +112,6 @@
  "t_strep": "Prueba rápida de estreptococo",
  "rxDed": "Deducible aparte para medicinas",
  "real": "Tarifa publicada por su aseguradora",
- "estimateReal": "Esto es una estimación, no una factura ni una promesa de cobertura. Los precios de Labcorp y Quest son las tarifas que su aseguradora publicó en diciembre de 2026. Los de hospital son cifras nacionales de planes de empleadores de 2019. Llame al número de su tarjeta para confirmar."
+ "estimateReal": "Esto es una estimación, no una factura ni una promesa de cobertura. Los precios de Labcorp y Quest son las tarifas que su aseguradora publicó en diciembre de 2026. Los de hospital son cifras nacionales de planes de empleadores de 2019. Llame al número de su tarjeta para confirmar.",
+ "morePlans": "Ver más planes"
 }

@@ -112,5 +112,6 @@
  "t_strep": "Rapid strep test",
  "rxDed": "Separate drug deductible",
  "real": "Rate published by your insurer",
- "estimateReal": "This is an estimate, not a bill or a promise of coverage. Labcorp and Quest prices are the rates your insurer published in December 2026. Hospital prices are national figures from employer plans in 2019. Call the number on your card to confirm."
+ "estimateReal": "This is an estimate, not a bill or a promise of coverage. Labcorp and Quest prices are the rates your insurer published in December 2026. Hospital prices are national figures from employer plans in 2019. Call the number on your card to confirm.",
+ "morePlans": "Show more plans"
 }

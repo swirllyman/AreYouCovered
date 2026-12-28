@@ -72,7 +72,7 @@ function drawOut() {
   const top = Math.max(...rows.map(x => x.e.high), 1), c = parseCost(p.lab), real = rows[0].real, hosp = rows.at(-1);
   const best = rows.slice(0, -1).reduce((a, x) => x.e.typical < a.e.typical ? x : a);
   const site = ({ e, label, real }) => { const w = x => x / top * 100;
-    return `<div class="site"><h3>${label}${real ? `<small>${t('real')}</small>` : ''}</h3><strong>${t('about', { a: usd(e.typical) })}</strong><div class="track" aria-hidden="true"><i style="inset-inline-start:min(${w(e.low)}%,100% - 14px);width:${w(e.high - e.low)}%"></i><b style="inset-inline-start:clamp(7px,${w(e.typical)}%,100% - 7px)"></b></div>${Math.round(e.low) === Math.round(e.high) ? '' : `<p>${t('range', { a: usd(e.low), b: usd(e.high) })}</p>`}</div>`; };
+    return `<div class="site"><h3>${label}</h3><strong>${t('about', { a: usd(e.typical) })}</strong><div class="track" aria-hidden="true"><i style="inset-inline-start:min(${w(e.low)}%,100% - 14px);width:${w(e.high - e.low)}%"></i><b style="inset-inline-start:clamp(7px,${w(e.typical)}%,100% - 7px)"></b></div>${Math.round(e.low) === Math.round(e.high) ? '' : `<p>${t('range', { a: usd(e.low), b: usd(e.high) })}</p>`}${real ? `<small>${t('real')}</small>` : ''}</div>`; };
   const diff = Math.round(hosp.e.typical - best.e.typical), open = $$('#out details').map(d => d.open);
   const why = st.maxed ? [t('why_max')] : [t('why_' + c.kind, { a: usd(c.n), d: usd(p.ded), p: c.n }), ...(st.unsure && 'pz'.includes(c.kind) ? [t('why_unsure')] : []), t('why_range')];
   out.innerHTML = `${st.touched ? '' : `<p class="fine">${t('example')}</p>`}<div class="rack">${list.map(x => tube(x.tube)).join('')}</div>
@@ -82,7 +82,7 @@ function drawOut() {
   <details${open[1] ? ' open' : ''}><summary>${t('askTitle')}</summary><div><ol>${questions(t).map(x => `<li>${x}</li>`).join('')}</ol><button type="button" class="solid" id="copy">${t('copy')}</button></div></details></div>
   <p class="fine"><b>${t('notIncluded')}</b></p><p class="fine">${t(real ? 'estimateReal' : 'estimate')}</p>`;
   bar.hidden = false;
-  bar.innerHTML = `${[best, hosp].map(x => `<span>${x.label}<b>${esc(usd(x.e.typical))}</b></span>`).join('')}`;
+  bar.innerHTML = `<b class="t">${t('youPay')}</b>${[best, hosp].map(x => `<span>${x.label}<b>${esc(usd(x.e.typical))}</b></span>`).join('')}`;
 }
 
 // ---------- plan browser ----------
@@ -95,19 +95,22 @@ function drawPlans() {
   <label class="fld"><span>${t('insurer')}</span><select id="fIns"><option value="">${t('allIns')}</option>${insOpts(st.fIns)}</select></label>
   <label class="fld"><span>${t('sort')}</span><select id="sort">${['ded', 'max', 'lab'].map(k => opt(k, t('s_' + k), st.sort)).join('')}</select></label>
   ${seg('fMetal', st.fMetal, [['', t('all')], ...['bronze', 'silver', 'gold', 'catastrophic'].map(m => [m, t(m)])])}</div>
-  <p class="note">${t('cascadeNote')}</p><div class="list" id="list"></div><button class="solid" id="go" hidden></button>`;
+  <p class="note">${t('cascadeNote')}</p><div class="list" id="list"></div><button type="button" class="quiet" id="showMore">${t('morePlans')}</button><button class="solid" id="go" hidden></button>`;
   drawList();
 }
-function drawList() {
-  save();
+const PAGE = 12;
+let shown = PAGE;
+function drawList(n = PAGE) {
+  save(); shown = n;
   const q = st.fText.trim().toLowerCase(), tests = picked().length ? picked() : TESTS;
   const labCost = p => estimate(p, tests, { site: 'hosp', screening: false, used: 0 }).typical + p.ded / 1e6;
   const hit = PLANS.filter(p => (!st.fIns || p.ins === st.fIns) && (!st.fMetal || p.metal === st.fMetal) && (!q || (p.name + ' ' + INSURERS[p.ins]).toLowerCase().includes(q)))
     .sort((a, b) => (st.sort === 'lab' ? labCost(a) - labCost(b) : a[st.sort] - b[st.sort]) || a.name.localeCompare(b.name));
   $('#count').innerHTML = t('plansSub', { n: hit.length });
-  $('#list').innerHTML = hit.map(p => `<article class="plan"><div><h3>${esc(p.name)}</h3><p class="lv"><i class="${p.metal}"></i>${t(p.metal)}<span aria-hidden="true">·</span>${esc(INSURERS[p.ins])}</p></div>${facts(p, FACTS)}
+  $('#list').innerHTML = hit.slice(0, shown).map(p => `<article class="plan"><div><h3>${esc(p.name)}</h3><p class="lv"><i class="${p.metal}"></i>${t(p.metal)}<span aria-hidden="true">·</span>${esc(INSURERS[p.ins])}</p></div>${facts(p, FACTS)}
   <div class="acts"><button type="button" class="quiet" data-use="${p.id}">${t('useThis')}</button><label class="check"><input type="checkbox" data-cmp="${p.id}"${st.cmp.includes(p.id) ? ' checked' : ''}>${t('compare')}<span class="sr">${esc(p.name)}</span></label></div>
   <details><summary>${t('more')}</summary>${facts(p, p.rxDed ? [...MORE, 'rxDed'] : MORE)}<a href="${p.src[1]}" target="_blank" rel="noopener">${t('source')}: ${esc(p.src[0])}</a></details></article>`).join('') || `<p style="padding:32px 0">${t('noPlan')}</p>`;
+  $('#showMore').hidden = hit.length <= shown;
   drawGo();
 }
 const drawGo = () => { const b = $('#go'); b.hidden = st.cmp.length < 2; b.innerHTML = t('compareN', { n: st.cmp.length }); $$('[data-cmp]').forEach(c => c.disabled = st.cmp.length >= 4 && !c.checked); };
@@ -153,6 +156,7 @@ document.addEventListener('click', e => {
   else if ('preset' in d) { touch(); st.tests = [...(PRESETS[d.preset] || [])]; st.q = $('#q').value = ''; drawTests(); drawOut(); }
   else if (d.seg) { st[d.seg] = d.seg === 'screening' ? d.v === 'true' : d.v; $$(`[data-seg="${d.seg}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (d.seg === 'screening') { touch(); drawOut(); } else drawList(); }
   else if (d.use) { touch(); const p = planOf(d.use); Object.assign(st, { plan: p.id, ins: p.ins, csr: 0, used: 0 }); drawLabs(); location.hash = '#labs'; scrollTo(0, 0); }
+  else if (b.id === 'showMore') { const n = shown; drawList(n + PAGE); $$('[data-use]')[n]?.focus({ preventScroll: true }); }
   else if (b.id === 'go') drawCmp();
   else if (b.id === 'shut') $('#cmp').close();
   else if (b.id === 'copy') navigator.clipboard.writeText(questions(plain).map(x => '• ' + x).join('\n')).then(() => { b.innerHTML = t('copied'); setTimeout(() => b.innerHTML = t('copy'), 1600); }, () => getSelection().selectAllChildren(b.previousElementSibling));

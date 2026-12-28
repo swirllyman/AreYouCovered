@@ -112,5 +112,6 @@
  "t_strep": "Test rapide du streptocoque",
  "rxDed": "Franchise séparée pour les médicaments",
  "real": "Tarif publié par votre assureur",
- "estimateReal": "Ceci est une estimation, pas une facture ni une promesse de couverture. Les prix de Labcorp et Quest sont les tarifs publiés par votre assureur en décembre 2026. Ceux des hôpitaux sont des chiffres nationaux de régimes d'employeurs de 2019. Appelez le numéro sur votre carte pour confirmer."
+ "estimateReal": "Ceci est une estimation, pas une facture ni une promesse de couverture. Les prix de Labcorp et Quest sont les tarifs publiés par votre assureur en décembre 2026. Ceux des hôpitaux sont des chiffres nationaux de régimes d'employeurs de 2019. Appelez le numéro sur votre carte pour confirmer.",
+ "morePlans": "Afficher plus de régimes"
 }
