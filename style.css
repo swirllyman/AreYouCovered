@@ -92,7 +92,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px
 #go{position:fixed;inset-block-end:18px;inset-inline:0;margin:auto;width:fit-content;min-height:52px;padding:0 24px;box-shadow:0 6px 24px #0005;z-index:4}
 dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:22px;max-width:min(980px,94vw);width:100%}dialog::backdrop{background:#0e0b1899}
 dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);min-width:112px}[dir=rtl] :is(th,td){padding:11px 0 11px 12px}thead th small{display:block;font-weight:500;color:var(--mute)}tbody th{font-weight:500;color:var(--mute)}td{font-weight:600}
+.scroll{overflow-x:auto;background:linear-gradient(var(--bg),var(--bg)) left/44px 100% no-repeat local,linear-gradient(var(--bg),var(--bg)) right/44px 100% no-repeat local,linear-gradient(90deg,var(--edge),transparent) left/26px 100% no-repeat,linear-gradient(-90deg,var(--edge),transparent) right/26px 100% no-repeat;--edge:light-dark(#1b17302e,#b69df045)}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);min-width:112px}[dir=rtl] :is(th,td){padding:11px 0 11px 12px}thead th small{display:block;font-weight:500;color:var(--mute)}tbody th{font-weight:500;color:var(--mute)}td{font-weight:600}
 footer{background:var(--soft);padding:36px max(4vw,16px) 48px;display:grid;gap:10px;font-size:15px}footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px}footer p{max-width:78ch;color:var(--mute)}
 
 @media(max-width:900px){
@@ -111,5 +111,5 @@ dialog{padding:14px 12px;max-width:calc(100vw - 8px)}th,td{min-width:114px;paddi
 .seg button{font-size:14px;padding-inline:4px}
 .tools .seg{overflow-x:auto;grid-auto-columns:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){tr:has(>:nth-child(4))>:not(:first-child){min-width:132px}}
+@media(max-width:600px){tr:has(>:nth-child(4))>:not(:first-child){min-width:calc((100vw - 132px)/1.6)}}
 @media(max-width:380px){.langs select{max-width:112px;padding-inline-end:30px;background-position:right 15px center,right 8px center}[dir=rtl] .langs select{background-position:left 8px center,left 15px center}header{column-gap:4px}}
