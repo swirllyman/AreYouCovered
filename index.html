@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are you covered</title>
+<meta name="claude:search" content="A health cost tool for people who buy their own insurance in Washington State. Pick a 2027 plan and common lab tests to see a likely cost at an independent or hospital lab, or browse and compare 81 plans without giving personal details. White page with a yellow result panel and test tubes that fill when chosen. Lab cost estimator, plan finder, coverage checker, many languages.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <a class="brand" href="#labs"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="2" width="12" height="7" rx="2" fill="var(--lav)"/><path d="M11.5 9h9v14.5a4.5 4.5 0 0 1-9 0z" fill="var(--field)" stroke="var(--ink)" stroke-width="2"/><path d="M12.5 16h7v7.5a3.5 3.5 0 0 1-7 0z" fill="var(--blood)"/></svg><span>Are you covered</span></a>
+  <nav><a href="#labs" data-t="navLabs"></a><a href="#plans" data-t="navPlans"></a></nav>
+  <label class="langs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="sr" data-t="language"></span><select id="lang"></select></label>
+</header>
+<form id="other" hidden><label for="otherName" data-t="typeLang"></label><input id="otherName" autocomplete="off"><button class="solid" data-t="translate"></button><p id="otherMsg" role="status"></p></form>
+<p id="aiNote" hidden data-t="aiNote"></p>
+<main id="labs"></main>
+<main id="plans" hidden></main>
+<footer id="foot"></footer>
+<dialog id="cmp"></dialog>
+<script src="plans.js"></script><script src="calc.js"></script><script src="app.js"></script>
+</body></html>

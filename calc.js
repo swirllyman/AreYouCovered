@@ -1,0 +1,48 @@
+// Works out what someone may pay for a set of lab tests. Plain arithmetic, no guessing.
+const parseCost = c => {
+  const m = /^([a-z])(\d+)?(?:\/(\d+))?(\*)?$/.exec(c);
+  return { kind: m[1], n: +(m[2] || 0), pct: +(m[3] || 0), first: !!m[4] };
+};
+
+// One exact scenario. prices: billed-under-plan price of each test that is not free.
+function payOnce(plan, prices, { used, perTest }) {
+  const total = prices.reduce((a, b) => a + b, 0);
+  const c = parseCost(plan.lab);
+  const dedLeft = Math.max(0, plan.ded - used);
+  const maxLeft = Math.max(0, plan.max - used);
+  let pay;
+  if (c.kind === 'c') pay = perTest ? prices.reduce((a, p) => a + Math.min(c.n, p), 0) : Math.min(c.n, total);
+  else if (c.kind === 'f') pay = 0;
+  else if (c.kind === 'q') pay = total * c.n / 100;
+  else {
+    const ded = Math.min(total, dedLeft);
+    pay = ded + (c.kind === 'p' ? (total - ded) * c.n / 100 : 0); // 'z' pays nothing after the deductible
+  }
+  return Math.min(pay, maxLeft);
+}
+
+// opts: site 'lab'|'hosp', screening bool, used number|null (null = not sure), maxed bool
+function estimate(plan, tests, { site, screening, used, maxed }) {
+  const price = i => tests.reduce((a, t) => a + t[site][i], 0);
+  const out = { typical: 0, low: 0, high: 0, priceTypical: price(0), priceHigh: price(1) };
+  if (maxed || !tests.length) return out;
+  const paid = tests.filter(t => !(screening && t.screen));
+  const useds = used == null ? [0, plan.ded] : [used];
+  const all = [];
+  for (const set of screening ? [paid, tests] : [tests])
+    for (const i of [0, 1])
+      for (const u of useds)
+        for (const perTest of [false, true]) all.push(payOnce(plan, set.map(t => t[site][i]), { used: u, perTest }));
+  out.low = Math.min(...all);
+  out.high = Math.max(...all);
+  // Typical: median price, nothing assumed free, deductible unused unless we were told.
+  out.typical = payOnce(plan, tests.map(t => t[site][0]), { used: used ?? 0, perTest: false });
+  return out;
+}
+// The places to show for these tests: named labs where the insurer published every price, then national figures.
+function sitesFor(ins, tests, published) {
+  const labs = Object.entries(published[ins]?.labs || {}).filter(([, r]) => tests.every(t => r[t.id] != null))
+    .map(([name, r]) => ({ name, tests: tests.map(t => ({ ...t, lab: [r[t.id], r[t.id]] })), site: 'lab', real: true }));
+  return [...(labs.length ? labs : [{ key: 'indep', tests, site: 'lab' }]), { key: 'hospital', tests, site: 'hosp' }];
+}
+if (typeof module !== 'undefined') module.exports = { parseCost, payOnce, estimate, sitesFor };
