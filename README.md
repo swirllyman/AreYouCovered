@@ -1,9 +1,10 @@
-# Are you covered, version 1
+# Are you covered
+One page: a few drop-down questions, then one number, about what common lab tests will cost on a 2027 Washington plan.
 Static web app, no build step. Serve the folder with any web server, for example `npx serve`.
 
 - `plans.js`: the 81 plans certified for Washington Healthplanfinder in 2027, and prices for 12 lab tests.
 - `calc.js`: the cost rules. Test with `node tests/calc.test.js`.
-- `app.js`, `style.css`, `index.html`: the screens.
+- `app.js`, `style.css`, `index.html`: the page.
 - `lang/*.json`: one file per language. Copy `en.json`, translate the values, and add the code to `LANGS` in `app.js`.
 
 Known limits: lab prices are national 2019 employer-plan figures (Health Care Cost Institute), not each insurer's own rates,
