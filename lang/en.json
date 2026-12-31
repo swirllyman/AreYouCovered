@@ -88,5 +88,10 @@
  "showPrices": "Just show me prices",
  "fullPrice": "This is the full price, before insurance. Pick your plan to see your share.",
  "asCheckup": "Shown for regular checkup tests.",
- "howRange": "Lowest is the best price we found in insurers' price lists for a lab outside a hospital. Expected is the usual price at those labs. Highest is an expensive hospital lab."
+ "howRange": "Lowest is the best price we found in insurers' price lists for a lab outside a hospital. Expected is the usual price at those labs. Highest is an expensive hospital lab.",
+ "perTest": "Cost of each test",
+ "usual": "Expected",
+ "total": "Total price",
+ "youPay": "You pay",
+ "beforeIns": "The price of each test is before insurance."
 }

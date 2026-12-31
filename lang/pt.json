@@ -88,5 +88,10 @@
  "showPrices": "Só ver os preços",
  "fullPrice": "Este é o preço total, antes do seguro. Escolha seu plano para ver a sua parte.",
  "asCheckup": "Mostrado para exames de rotina.",
- "howRange": "O mais baixo é o melhor preço que encontramos nas listas das seguradoras para um laboratório fora do hospital. O esperado é o preço habitual nesses laboratórios. O mais alto é um laboratório de hospital caro."
+ "howRange": "O mais baixo é o melhor preço que encontramos nas listas das seguradoras para um laboratório fora do hospital. O esperado é o preço habitual nesses laboratórios. O mais alto é um laboratório de hospital caro.",
+ "perTest": "Custo de cada exame",
+ "usual": "Esperado",
+ "total": "Preço total",
+ "youPay": "Você paga",
+ "beforeIns": "O preço de cada exame é antes do seguro."
 }

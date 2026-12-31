@@ -88,5 +88,10 @@
  "showPrices": "Voir juste les prix",
  "fullPrice": "C'est le prix total, avant l'assurance. Choisissez votre régime pour voir votre part.",
  "asCheckup": "Affiché pour un bilan de routine.",
- "howRange": "Le plus bas est le meilleur prix trouvé dans les listes des assureurs pour un laboratoire hors hôpital. Le coût attendu est le prix habituel dans ces laboratoires. Le plus élevé est un laboratoire d'hôpital cher."
+ "howRange": "Le plus bas est le meilleur prix trouvé dans les listes des assureurs pour un laboratoire hors hôpital. Le coût attendu est le prix habituel dans ces laboratoires. Le plus élevé est un laboratoire d'hôpital cher.",
+ "perTest": "Coût de chaque analyse",
+ "usual": "Attendu",
+ "total": "Prix total",
+ "youPay": "Vous payez",
+ "beforeIns": "Le prix de chaque analyse est avant l'assurance."
 }

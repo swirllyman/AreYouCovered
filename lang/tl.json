@@ -50,7 +50,7 @@
  "no": "Hindi pa",
  "yes": "Oo",
  "unsure": "Hindi ako sigurado",
- "lowest": "Pinakamababa",
+ "lowest": "Pinaka­mababa",
  "indep": "Lab na wala sa ospital",
  "hospital": "Lab ng ospital",
  "upTo": "Puwedeng umabot sa {a}",
@@ -81,12 +81,17 @@
  "p_list": "May listahan ako mula sa doktor",
  "included": "Mga kasamang test: {list}.",
  "expected": "Inaasahang gastos",
- "highest": "Pinakamataas",
+ "highest": "Pinaka­mataas",
  "places": "Presyo sa bawat lugar",
  "skip": "Laktawan",
  "skipped": "Nilaktawan",
  "showPrices": "Ipakita na ang presyo",
  "fullPrice": "Ito ang buong presyo, bago ang insurance. Piliin ang plan mo para makita ang babayaran mo.",
  "asCheckup": "Para sa mga test sa regular na checkup.",
- "howRange": "Ang pinakamababa ay ang pinakamagandang presyong nakita namin sa mga listahan ng insurance company para sa lab na wala sa ospital. Ang inaasahan ay ang karaniwang presyo sa mga lab na iyon. Ang pinakamataas ay mamahaling lab ng ospital."
+ "howRange": "Ang pinakamababa ay ang pinakamagandang presyong nakita namin sa mga listahan ng insurance company para sa lab na wala sa ospital. Ang inaasahan ay ang karaniwang presyo sa mga lab na iyon. Ang pinakamataas ay mamahaling lab ng ospital.",
+ "perTest": "Presyo ng bawat test",
+ "usual": "Inaasahan",
+ "total": "Kabuuang presyo",
+ "youPay": "Babayaran mo",
+ "beforeIns": "Ang presyo ng bawat test ay bago ang insurance."
 }

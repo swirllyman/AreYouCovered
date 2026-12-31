@@ -88,5 +88,10 @@
  "showPrices": "Chỉ xem giá",
  "fullPrice": "Đây là giá đầy đủ, trước khi bảo hiểm trả. Hãy chọn chương trình để xem phần quý vị trả.",
  "asCheckup": "Đang hiển thị các xét nghiệm khám định kỳ.",
- "howRange": "Thấp nhất là giá tốt nhất chúng tôi tìm thấy trong bảng giá của các hãng bảo hiểm cho phòng xét nghiệm ngoài bệnh viện. Dự kiến là giá thông thường tại các phòng đó. Cao nhất là phòng xét nghiệm bệnh viện đắt tiền."
+ "howRange": "Thấp nhất là giá tốt nhất chúng tôi tìm thấy trong bảng giá của các hãng bảo hiểm cho phòng xét nghiệm ngoài bệnh viện. Dự kiến là giá thông thường tại các phòng đó. Cao nhất là phòng xét nghiệm bệnh viện đắt tiền.",
+ "perTest": "Chi phí từng xét nghiệm",
+ "usual": "Dự kiến",
+ "total": "Tổng giá",
+ "youPay": "Quý vị trả",
+ "beforeIns": "Giá của từng xét nghiệm là giá trước khi bảo hiểm trả."
 }

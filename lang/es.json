@@ -88,5 +88,10 @@
  "showPrices": "Solo ver los precios",
  "fullPrice": "Este es el precio completo, antes del seguro. Elija su plan para ver su parte.",
  "asCheckup": "Se muestran los análisis de un chequeo regular.",
- "howRange": "El más bajo es el mejor precio que encontramos en las listas de las aseguradoras para un laboratorio fuera de un hospital. El esperado es el precio habitual en esos laboratorios. El más alto es un laboratorio de hospital caro."
+ "howRange": "El más bajo es el mejor precio que encontramos en las listas de las aseguradoras para un laboratorio fuera de un hospital. El esperado es el precio habitual en esos laboratorios. El más alto es un laboratorio de hospital caro.",
+ "perTest": "Costo de cada análisis",
+ "usual": "Esperado",
+ "total": "Precio total",
+ "youPay": "Usted paga",
+ "beforeIns": "El precio de cada análisis es antes del seguro."
 }

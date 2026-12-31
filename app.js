@@ -19,6 +19,8 @@ const t = (k, v = {}) => esc(T[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, n) =>
 const plain = (k, v = {}) => (T[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m);
 const usd = n => '$' + Math.round(n).toLocaleString('en-US'); // same form in every language, as on the plan card
 
+const cents = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 const planOf = id => PLANS.find(p => p.id === id);
 const current = () => { const p = planOf(st.plan); return p?.csr && st.csr ? { ...p, ...SILVER_CSR[st.csr] } : p; };
 const picked = () => TESTS.filter(x => st.tests.includes(x.id));
@@ -77,12 +79,19 @@ function care() {
   <p>${t('maxLine', { a: usd(p.max) })} ${p.rxDed ? t('rxLine', { a: usd(p.rxDed) }) : ''} ${t('netLine')}</p>
   <p class="small">${t('src1')}: ${link(SOURCES.board[1], 'Washington Health Benefit Exchange')}${p.src === SOURCES.board ? '' : ', ' + link(p.src[1], p.src[0])}. ${t('premiumNote')} ${link('https://www.wahealthplanfinder.org/', 'wahealthplanfinder.org')}</p>`;
 }
+// Every test with its price before insurance, the total, and what the plan leaves the person to pay.
+function each() {
+  const { rows, low, high, expected } = prices(), tests = perTest(rows), line = (l, ns, cls = '') => `<tr${cls}><th scope="row">${l}</th>${ns.map(n => `<td>${esc(cents(n))}</td>`).join('')}</tr>`;
+  return `<table><thead><tr><td></td>${['lowest', 'usual', 'highest'].map(k => `<th scope="col">${t(k)}</th>`).join('')}</tr></thead><tbody>${tests.map(x => line(t('t_' + x.id), x.price)).join('')}</tbody>
+  <tfoot>${line(t('total'), [0, 1, 2].map(i => tests.reduce((a, x) => a + x.price[i], 0)))}${planOf(st.plan) ? line(t('youPay'), [low.e.low, expected, high.e.high], ' class="pay"') : ''}</tfoot></table><p class="small">${t('beforeIns')}</p>`;
+}
 function info() {
   const plan = planOf(st.plan), other = plan ? fold(t('care'), care()) : ''; if (!ready()) return other;
   const { p, rows, hosp, best } = prices(), c = parseCost(p.lab), full = needsDed(p) && st.ded !== 'yes';
   const why = !plan ? t('fullPrice') : full ? t('why_' + c.kind, { d: usd(p.ded), p: c.n }) : c.kind === 'z' ? t('why_free') : c.kind === 'c' ? t('why_c', { a: usd(c.n) }) : t('why_share', { p: c.n });
   const tips = [hosp.e.typical - best.e.typical >= 3 && (best.name ? t('tip_place', { place: best.name }) : t('tip_lab')), t('tip_net'), picked().some(x => x.screen) && best.e.typical > 0 && t('tip_free')].filter(Boolean);
   return fold(t('tips'), `<ul>${tips.map(x => `<li>${x}</li>`).join('')}</ul>`)
+    + fold(t('perTest'), each())
     + fold(t('places'), list(rows.map(x => [esc(x.label), esc(usd(x.e.typical)), x.e.high >= x.e.typical * 1.5 && x.e.high - x.e.typical > 5 ? t('upTo', { a: usd(x.e.high) }) : ''])))
     + fold(t('whyTitle'), `<p>${why}</p><p>${t('howRange')}</p><p>${t('included', { list: picked().map(x => plain('t_' + x.id)).join(', ') })}</p><p>${t('notIncluded')}</p><p>${t(rows[0].real ? 'estimateReal' : 'estimate')}</p>
     <p class="small">${t('src2')}: ${link('https://healthcostinstitute.org/wp-content/uploads/images/pdfs/HCCI_labprices_brief_051223.pdf', 'Health Care Cost Institute')}${rows[0].real ? ', ' + link(PUBLISHED[st.ins].source, INSURERS[st.ins]) : ''}. ${t('src3')}: ${link('https://www.hhs.gov/healthcare/about-the-aca/preventive-care', 'HHS')}.</p>`) + other;

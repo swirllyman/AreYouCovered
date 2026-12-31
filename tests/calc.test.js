@@ -47,3 +47,11 @@ t('no plan: the full price', () => {
   const r = range(sitesFor('skip', four, PUBLISHED).map(x => ({ ...x, e: estimate({ lab: 'z', ded: Infinity, max: Infinity }, x.tests, { site: x.site, used: 0 }) })));
   near(r.low.e.low, 8.21 + 6.47 + 4.76 + 5.95); near(r.expected, 34.89); near(r.high.e.high, 521.35);
 });
+const { perTest } = require('../calc.js');
+t('the breakdown adds up to the full-price range', () => {
+  for (const ins of ['skip', 'ambetter', 'lifewise']) for (const ids of Object.values(require('../plans.js').PRESETS)) {
+    const rows = sitesFor(ins, ids.map(i => TESTS.find(x => x.id === i)), PUBLISHED).map(x => ({ ...x, e: estimate({ lab: 'z', ded: Infinity, max: Infinity }, x.tests, { site: x.site, used: 0 }) }));
+    const r = range(rows), s = [0, 1, 2].map(i => perTest(rows).reduce((a, x) => a + x.price[i], 0));
+    near(s[0], r.low.e.low); near(s[1], r.expected); near(s[2], r.high.e.high);
+  }
+});

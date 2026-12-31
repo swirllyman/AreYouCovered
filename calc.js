@@ -54,4 +54,10 @@ function range(rows) {
   const out = rows.filter(x => x.site === 'lab'), pick = (k, sign) => rows.reduce((a, x) => (x.e[k] - a.e[k]) * sign > 0 ? x : a);
   return { low: pick('low', -1), high: pick('high', 1), expected: out.reduce((a, x) => a + x.e.typical, 0) / out.length };
 }
-if (typeof module !== 'undefined') module.exports = { parseCost, payOnce, estimate, sitesFor, range };
+// The price of each test before insurance, as [lowest, expected, highest], matching the places range() uses.
+function perTest(rows) {
+  const out = rows.filter(x => x.site === 'lab'), low = (x, i) => x.tests[i].lab[2] ?? x.tests[i].lab[0], sum = a => a.reduce((x, y) => x + y, 0);
+  const total = x => sum(x.tests.map((_, i) => low(x, i))), best = out.reduce((a, x) => total(x) < total(a) ? x : a);
+  return best.tests.map((t, i) => ({ id: t.id, price: [low(best, i), sum(out.map(x => x.tests[i].lab[0])) / out.length, rows.at(-1).tests[i].hosp[1]] }));
+}
+if (typeof module !== 'undefined') module.exports = { parseCost, payOnce, estimate, sitesFor, range, perTest };
