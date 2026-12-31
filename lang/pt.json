@@ -50,9 +50,7 @@
  "no": "Não, ainda não",
  "yes": "Sim",
  "unsure": "Não tenho certeza",
- "payAbout": "Você vai pagar cerca de",
- "lowest": "Menor custo: {place}",
- "others": "Custo em outros lugares",
+ "lowest": "Mais baixo",
  "indep": "Laboratório fora do hospital",
  "hospital": "Laboratório do hospital",
  "upTo": "Pode chegar a {a}",
@@ -81,5 +79,14 @@
  "care": "O que mais este plano cobre",
  "choose": "Escolha uma opção",
  "p_list": "Tenho uma lista do médico",
- "included": "Exames incluídos: {list}."
+ "included": "Exames incluídos: {list}.",
+ "expected": "Custo esperado",
+ "highest": "Mais alto",
+ "places": "Custo em cada lugar",
+ "skip": "Pular",
+ "skipped": "Pulada",
+ "showPrices": "Só ver os preços",
+ "fullPrice": "Este é o preço total, antes do seguro. Escolha seu plano para ver a sua parte.",
+ "asCheckup": "Mostrado para exames de rotina.",
+ "howRange": "O mais baixo é o melhor preço que encontramos nas listas das seguradoras para um laboratório fora do hospital. O esperado é o preço habitual nesses laboratórios. O mais alto é um laboratório de hospital caro."
 }

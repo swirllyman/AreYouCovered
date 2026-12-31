@@ -50,9 +50,7 @@
  "no": "Non, pas encore",
  "yes": "Oui",
  "unsure": "Je ne sais pas",
- "payAbout": "Vous paierez environ",
- "lowest": "Coût le plus bas : {place}",
- "others": "Coût ailleurs",
+ "lowest": "Le plus bas",
  "indep": "Laboratoire hors hôpital",
  "hospital": "Laboratoire d'hôpital",
  "upTo": "Peut aller jusqu'à {a}",
@@ -81,5 +79,14 @@
  "care": "Ce que ce régime couvre aussi",
  "choose": "Choisissez",
  "p_list": "J'ai une liste de mon médecin",
- "included": "Analyses comprises : {list}."
+ "included": "Analyses comprises : {list}.",
+ "expected": "Coût attendu",
+ "highest": "Le plus élevé",
+ "places": "Coût dans chaque lieu",
+ "skip": "Passer",
+ "skipped": "Passée",
+ "showPrices": "Voir juste les prix",
+ "fullPrice": "C'est le prix total, avant l'assurance. Choisissez votre régime pour voir votre part.",
+ "asCheckup": "Affiché pour un bilan de routine.",
+ "howRange": "Le plus bas est le meilleur prix trouvé dans les listes des assureurs pour un laboratoire hors hôpital. Le coût attendu est le prix habituel dans ces laboratoires. Le plus élevé est un laboratoire d'hôpital cher."
 }

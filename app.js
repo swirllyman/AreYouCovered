@@ -7,6 +7,7 @@ const store = (area, k, v) => { try { if (v === undefined) return JSON.parse(sel
 
 // ---------- answers so far ----------
 // preset: a key of PRESETS, or 'list' when tests are picked one by one (picking: that list is folded out).
+// ins, plan and preset can also be 'skip'. No plan: full prices are shown. No tests: the regular checkup ones.
 // ded: 'no' | 'yes' | 'unsure', whether the yearly deductible is already met.
 const st = { ins: '', plan: '', csr: 0, preset: '', tests: [], picking: false, ded: '' };
 let EN = {}, T = {}, lang = 'en', any = store('localStorage', 'ayc-custom'), sample = null;
@@ -21,7 +22,8 @@ const usd = n => '$' + Math.round(n).toLocaleString('en-US'); // same form in ev
 const planOf = id => PLANS.find(p => p.id === id);
 const current = () => { const p = planOf(st.plan); return p?.csr && st.csr ? { ...p, ...SILVER_CSR[st.csr] } : p; };
 const picked = () => TESTS.filter(x => st.tests.includes(x.id));
-const needsDed = p => 'pz'.includes(parseCost(p.lab).kind) && p.ded > 0;
+const FULL = { lab: 'z', ded: Infinity, max: Infinity }; // stands in for a skipped plan: the person pays the whole price
+const needsDed = p => !!p && 'pz'.includes(parseCost(p.lab).kind) && p.ded > 0;
 
 // ---------- one page: the panel shows the answer, each question is one drop-down menu ----------
 const ARM = `<svg viewBox="-40 40 440 230" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linejoin="round">
@@ -35,31 +37,34 @@ const fold = (title, body) => `<details name="info"><summary>${title}</summary><
 const list = (rows, cls = 'list') => `<dl class="${cls}">${rows.map(([k, v, small]) => `<div><dt>${k}${small ? `<small>${small}</small>` : ''}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
 // One question as a menu. Its help line shows only while it is unanswered.
-const ask = (id, question, value, choices, help = '') => `<div class="q${value === '' ? ' todo' : ''}"><label for="${id}">${question}</label><select id="${id}">${value === '' ? `<option value="" selected disabled>${t('choose')}</option>` : ''}${choices.map(([v, l]) => opt(v, l, value)).join('')}</select></div>${value === '' && help ? `<p class="help">${help}</p>` : ''}`;
+const ask = (id, question, value, choices, help = '') => `<div class="q${value === '' ? ' todo' : ''}"><label for="${id}">${question}</label><select id="${id}">${value === '' ? `<option value="" selected disabled>${t('choose')}</option>` : ''}${(value === 'skip' ? [['skip', t('skipped')], ...choices] : choices).map(([v, l]) => opt(v, l, value)).join('')}</select></div>${value === '' ? (help ? `<p class="help">${help}</p>` : '') + skips(id !== 'ded') : ''}`;
+const skips = jump => `<p class="skips"><button type="button" id="skip">${t('skip')}</button>${jump ? `<button type="button" id="jump">${t('showPrices')}</button>` : ''}</p>`;
 
 function questions() {
   const p = planOf(st.plan), now = current();
   let h = ask('ins', t('q_ins'), st.ins, Object.entries(INSURERS).map(([k, n]) => [k, esc(n)]));
-  if (st.ins) h += ask('plan', t('q_plan'), st.plan, PLANS.filter(x => x.ins === st.ins).map(x => [x.id, esc(x.name)]), t('h_plan'));
-  if (!p) return h + `<details><summary>${t('notListed')}</summary><div><p>${t('notListedHelp')}</p></div></details>`;
+  if (INSURERS[st.ins]) h += ask('plan', t('q_plan'), st.plan, PLANS.filter(x => x.ins === st.ins).map(x => [x.id, esc(x.name)]), t('h_plan'));
+  if (!st.plan) return h + `<details><summary>${t('notListed')}</summary><div><p>${t('notListedHelp')}</p></div></details>`;
   h += ask('preset', t('q_tests'), st.preset, [...Object.keys(PRESETS), 'list'].map(k => [k, t('p_' + k)]));
   if (st.preset === 'list') h += st.picking
-    ? `<fieldset><legend>${t('h_list')}</legend><div class="checks">${TESTS.map(x => `<label><input type="checkbox" data-test="${x.id}"${st.tests.includes(x.id) ? ' checked' : ''}><span>${t('t_' + x.id)}</span></label>`).join('')}</div><button type="button" class="main" id="see"${st.tests.length ? '' : ' disabled'}>${t('seeCost')}</button></fieldset>`
+    ? `<fieldset><legend>${t('h_list')}</legend><div class="checks">${TESTS.map(x => `<label><input type="checkbox" data-test="${x.id}"${st.tests.includes(x.id) ? ' checked' : ''}><span>${t('t_' + x.id)}</span></label>`).join('')}</div><button type="button" class="main" id="see"${st.tests.length ? '' : ' disabled'}>${t('seeCost')}</button></fieldset>${st.tests.length ? '' : skips()}`
     : `<button type="button" class="q" id="repick"><span>${picked().map(x => t('t_' + x.id)).join(', ')}</span><em>${t('change')}</em></button>`;
   if (st.preset && !st.picking && needsDed(now)) h += ask('ded', t('q_ded', { d: usd(now.ded) }), st.ded, ['no', 'yes', 'unsure'].map(k => [k, t(k)]), t('h_ded'));
-  if (p.csr && ready()) h += ask('csr', t('l_csr'), String(st.csr), [p.ded, ...SILVER_CSR.slice(1).map(x => x.ded)].map((d, i) => [String(i), esc(usd(d))]));
+  if (p?.csr && ready()) h += ask('csr', t('l_csr'), String(st.csr), [p.ded, ...SILVER_CSR.slice(1).map(x => x.ded)].map((d, i) => [String(i), esc(usd(d))]));
   return h;
 }
-const ready = () => planOf(st.plan) && st.tests.length && !st.picking && (!needsDed(current()) || st.ded);
+const ready = () => st.plan && st.tests.length && !st.picking && (!needsDed(current()) || st.ded);
 
-// What each place would cost, lowest first in `best`.
+// What each place would cost. best: the place with the lowest usual cost.
 function prices() {
-  const p = current(), used = !needsDed(p) || st.ded === 'no' ? 0 : st.ded === 'yes' ? p.ded : null;
+  const p = current() || FULL, used = !needsDed(p) || p === FULL || st.ded === 'no' ? 0 : st.ded === 'yes' ? p.ded : null;
   const rows = sitesFor(st.ins, picked(), PUBLISHED).map(x => ({ ...x, label: x.name || plain(x.key), e: estimate(p, x.tests, { site: x.site, screening: false, used }) }));
-  return { p, rows, hosp: rows.at(-1), best: rows.slice(0, -1).reduce((a, x) => x.e.typical < a.e.typical ? x : a) };
+  return { p, rows, hosp: rows.at(-1), best: rows.slice(0, -1).reduce((a, x) => x.e.typical < a.e.typical ? x : a), ...range(rows) };
 }
 const panel = () => { if (!ready()) return `<h1 tabindex="-1">${t('h1')}</h1><p>${t('intro')}</p>${ARM}`;
-  const { best } = prices(); return `<div class="answer" role="status"><h1 tabindex="-1">${t('payAbout')}</h1><b>${esc(usd(best.e.typical))}</b><p>${t('lowest', { place: best.label })}</p></div>`; };
+  const { low, high, expected } = prices(), end = (k, x, n) => `<div><dt>${t(k)}</dt><dd>${esc(usd(n))}</dd><dd>${esc(x.label)}</dd></div>`;
+  const notes = [!planOf(st.plan) && t('fullPrice'), st.preset === 'skip' && t('asCheckup')].filter(Boolean).join(' ');
+  return `<div class="answer" role="status"><h1 tabindex="-1">${t('expected')}</h1><b>${esc(usd(expected))}</b><dl>${end('lowest', low, low.e.low)}${end('highest', high, high.e.high)}</dl>${notes ? `<p>${notes}</p>` : ''}</div>`; };
 
 const link = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`;
 const CARE = ['pcp', 'spec', 'urgent', 'er', 'lab', 'rx', 'xray', 'mri'];
@@ -73,14 +78,13 @@ function care() {
   <p class="small">${t('src1')}: ${link(SOURCES.board[1], 'Washington Health Benefit Exchange')}${p.src === SOURCES.board ? '' : ', ' + link(p.src[1], p.src[0])}. ${t('premiumNote')} ${link('https://www.wahealthplanfinder.org/', 'wahealthplanfinder.org')}</p>`;
 }
 function info() {
-  if (!planOf(st.plan)) return '';
-  const other = fold(t('care'), care()); if (!ready()) return other;
+  const plan = planOf(st.plan), other = plan ? fold(t('care'), care()) : ''; if (!ready()) return other;
   const { p, rows, hosp, best } = prices(), c = parseCost(p.lab), full = needsDed(p) && st.ded !== 'yes';
-  const why = full ? t('why_' + c.kind, { d: usd(p.ded), p: c.n }) : c.kind === 'z' ? t('why_free') : c.kind === 'c' ? t('why_c', { a: usd(c.n) }) : t('why_share', { p: c.n });
+  const why = !plan ? t('fullPrice') : full ? t('why_' + c.kind, { d: usd(p.ded), p: c.n }) : c.kind === 'z' ? t('why_free') : c.kind === 'c' ? t('why_c', { a: usd(c.n) }) : t('why_share', { p: c.n });
   const tips = [hosp.e.typical - best.e.typical >= 3 && (best.name ? t('tip_place', { place: best.name }) : t('tip_lab')), t('tip_net'), picked().some(x => x.screen) && best.e.typical > 0 && t('tip_free')].filter(Boolean);
   return fold(t('tips'), `<ul>${tips.map(x => `<li>${x}</li>`).join('')}</ul>`)
-    + fold(t('others'), list(rows.filter(x => x !== best).map(x => [esc(x.label), esc(usd(x.e.typical)), x.e.high >= x.e.typical * 1.5 && x.e.high - x.e.typical > 5 ? t('upTo', { a: usd(x.e.high) }) : ''])))
-    + fold(t('whyTitle'), `<p>${why}</p><p>${t('included', { list: picked().map(x => plain('t_' + x.id)).join(', ') })}</p><p>${t('notIncluded')}</p><p>${t(rows[0].real ? 'estimateReal' : 'estimate')}</p>
+    + fold(t('places'), list(rows.map(x => [esc(x.label), esc(usd(x.e.typical)), x.e.high >= x.e.typical * 1.5 && x.e.high - x.e.typical > 5 ? t('upTo', { a: usd(x.e.high) }) : ''])))
+    + fold(t('whyTitle'), `<p>${why}</p><p>${t('howRange')}</p><p>${t('included', { list: picked().map(x => plain('t_' + x.id)).join(', ') })}</p><p>${t('notIncluded')}</p><p>${t(rows[0].real ? 'estimateReal' : 'estimate')}</p>
     <p class="small">${t('src2')}: ${link('https://healthcostinstitute.org/wp-content/uploads/images/pdfs/HCCI_labprices_brief_051223.pdf', 'Health Care Cost Institute')}${rows[0].real ? ', ' + link(PUBLISHED[st.ins].source, INSURERS[st.ins]) : ''}. ${t('src3')}: ${link('https://www.hhs.gov/healthcare/about-the-aca/preventive-care', 'HHS')}.</p>`) + other;
 }
 
@@ -93,15 +97,18 @@ function draw(after) {
   $('#info').innerHTML = info();
   $('#ai').hidden = lang === 'en';
   if (!after) return;
-  ($('.todo select') || $(st.picking ? '[data-test]' : '#' + after))?.focus({ preventScroll: true });
+  ($('.todo select') || $(st.picking ? '[data-test]' : '#' + after) || $('#panel h1'))?.focus({ preventScroll: true });
   if (ready()) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 
+let turn = 0;
 async function setLang(code) {
+  const mine = ++turn; // a slow file must not overwrite a newer choice
   let d = EN, dir = RTL.includes(code) ? 'rtl' : 'ltr', loc = code;
   if (code === 'custom' && any) { d = any.words; dir = any.dir; loc = any.code; }
   else if (code !== 'en') { try { d = await (await fetch(`lang/${code}.json`)).json(); } catch { code = loc = 'en'; dir = 'ltr'; } }
-  lang = code; T = d;
+  if (mine !== turn) return;
+  lang = code; T = d; keepWords(code);
   const h = document.documentElement; h.lang = loc; h.dir = dir;
   const f = SCRIPT[code]; h.style.setProperty('--script', f ? `"${f}"` : '"Noto Sans"');
   if (f) $('#font').href = `https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;700;800&family=${f.replaceAll(' ', '+')}:wght@500;700;800&display=swap`;
@@ -111,9 +118,9 @@ const langList = () => { $('#lang').innerHTML = LANGS.map(([c, n]) => opt(c, n, 
 
 
 const used = {
-  ins: v => Object.assign(st, { ins: v, plan: '', csr: 0, ded: '' }),
+  ins: v => Object.assign(st, { ins: v, plan: v === 'skip' ? 'skip' : '', csr: 0, ded: '' }),
   plan: v => Object.assign(st, { plan: v, csr: 0, ded: '' }),
-  preset: v => Object.assign(st, { preset: v, picking: v === 'list', tests: [...(PRESETS[v] || [])] }),
+  preset: v => Object.assign(st, { preset: v, picking: v === 'list', tests: [...(PRESETS[v === 'skip' ? 'checkup' : v] || [])] }),
   ded: v => { st.ded = v; },
   csr: v => { st.csr = +v; },
 };
@@ -126,6 +133,10 @@ document.addEventListener('change', e => { const el = e.target, id = el.dataset.
 // Tapping the question itself opens its menu too.
 document.addEventListener('click', e => { const q = e.target.closest('.q label'); if (q) try { $('#' + q.htmlFor).showPicker(); } catch {}
   const id = e.target.closest('button')?.id;
+  // Skip: the one open question. Jump: every question still open. Both can be answered later.
+  if (id === 'skip' || id === 'jump') { do {
+    if (!st.ins) used.ins('skip'); else if (!st.plan) used.plan('skip'); else if (!st.preset || (st.picking && !st.tests.length)) used.preset('skip'); else if (st.picking) st.picking = false; else st.ded = 'unsure';
+  } while (id === 'jump' && !ready()); draw(id); }
   if (id === 'see' || id === 'repick') { st.picking = id === 'repick'; draw('repick'); } });
 
 // Any other language: the viewer's own Claude translates the page's fixed words. No choices are sent.
@@ -144,8 +155,8 @@ $('#other').addEventListener('submit', async e => { e.preventDefault();
 
 const start = async d => {
   restore(store('sessionStorage', 'ayc2')); restore(d?.st);
-  if (!INSURERS[st.ins]) st.ins = '';
-  if (planOf(st.plan)?.ins !== st.ins) st.plan = '';
+  if (!INSURERS[st.ins] && st.ins !== 'skip') st.ins = '';
+  if (st.plan !== 'skip' && planOf(st.plan)?.ins !== st.ins) st.plan = '';
   EN = T = await (await fetch('lang/en.json')).json();
   const want = store('localStorage', 'ayc-lang') || (navigator.languages || []).map(l => l === 'zh-TW' || l === 'zh-HK' ? 'zh-Hant' : l.startsWith('zh') ? 'zh-Hans' : l.startsWith('fil') ? 'tl' : l.split('-')[0]).find(l => LANGS.some(x => x[0] === l)) || 'en';
   await setLang(want);

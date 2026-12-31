@@ -50,9 +50,7 @@
  "no": "No, not yet",
  "yes": "Yes",
  "unsure": "I'm not sure",
- "payAbout": "You'll pay about",
- "lowest": "Lowest cost: {place}",
- "others": "Cost at other places",
+ "lowest": "Lowest",
  "indep": "Lab outside a hospital",
  "hospital": "Hospital lab",
  "upTo": "Could be as much as {a}",
@@ -81,5 +79,14 @@
  "care": "What else this plan covers",
  "choose": "Choose one",
  "p_list": "I have a list from my doctor",
- "included": "Tests included: {list}."
+ "included": "Tests included: {list}.",
+ "expected": "Expected cost",
+ "highest": "Highest",
+ "places": "Cost at each place",
+ "skip": "Skip",
+ "skipped": "Skipped",
+ "showPrices": "Just show me prices",
+ "fullPrice": "This is the full price, before insurance. Pick your plan to see your share.",
+ "asCheckup": "Shown for regular checkup tests.",
+ "howRange": "Lowest is the best price we found in insurers' price lists for a lab outside a hospital. Expected is the usual price at those labs. Highest is an expensive hospital lab."
 }

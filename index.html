@@ -1,7 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are you covered</title>
-<meta name="claude:search" content="A simple health cost checker for people who buy their own insurance in Washington State. It asks a few plain questions with drop-down menus, then shows one big number: about what common lab tests will cost, and where they cost least. It also lists what a 2027 plan charges for visits and medicine. White and coral, large text, 16 languages.">
+<script>
+// Browsers that translate pages on their own would turn our languages back into another one. Ask them not to,
+// except when the visitor's language is not one of ours and the page is still in English.
+{ const h = document.documentElement, ours = /^(en|es|zh|vi|ru|uk|ko|tl|fil|ar|fa|so|am|pa|pt|fr)\b/;
+  self.keepWords = code => { const on = code !== 'en' || (navigator.languages || []).some(l => ours.test(l));
+    h.translate = !on; h.classList.toggle('notranslate', on);
+    let m = document.querySelector('meta[name=google]'); if (!m) { m = document.createElement('meta'); m.name = 'google'; document.head.append(m); } m.content = on ? 'notranslate' : ''; };
+  let saved = 'en'; try { saved = JSON.parse(localStorage.getItem('ayc-lang')) || 'en'; } catch {} keepWords(saved); }
+</script>
+<meta name="claude:search" content="A simple health cost checker for people who buy their own insurance in Washington State. It asks a few plain questions with drop-down menus, then shows one big number: what common lab tests are expected to cost, with the lowest and highest. Any question can be skipped. It also lists what a 2027 plan charges for visits and medicine. White and coral, large text, 16 languages.">
 <meta name="description" content="Answer a few quick questions and see about what your lab tests will cost. For 2027 Washington Healthplanfinder plans. No sign-up.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;700;800&display=swap">

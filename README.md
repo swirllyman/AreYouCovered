@@ -1,5 +1,5 @@
 # Are you covered
-One page: a few drop-down questions, then one number, about what common lab tests will cost on a 2027 Washington plan.
+One page: a few drop-down questions, then the expected, lowest and highest cost of common lab tests on a 2027 Washington plan. Every question can be skipped.
 Static web app, no build step. Serve the folder with any web server, for example `npx serve`.
 
 - `plans.js`: the 81 plans certified for Washington Healthplanfinder in 2027, and prices for 12 lab tests.
@@ -11,5 +11,7 @@ Known limits: lab prices are national 2019 employer-plan figures (Health Care Co
 except Labcorp and Quest rates for Coordinated Care (Ambetter), from its published file dated 2026-12-02,
 and for LifeWise, from its published files dated 2026-12-21.
 Hospital prices are always the national figures.
+Expected is the average usual cost at labs outside a hospital. Lowest uses the best published rate (this insurer's, or any of the above if it has none).
+Highest is the 90th percentile hospital price. With no plan chosen, full prices are shown.
 Cascade plans use the state's shared design, checked against LifeWise, Coordinated Care and Kaiser documents. Other plans come from
 Kaiser's guide or SimpliVera, a third-party site. Translations are AI drafts. Premiums and county availability are not included.

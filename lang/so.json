@@ -50,9 +50,7 @@
  "no": "Maya, weli",
  "yes": "Haa",
  "unsure": "Ma hubo",
- "payAbout": "Waxaad bixin doontaa ku dhowaad",
- "lowest": "Kharashka ugu hooseeya: {place}",
- "others": "Kharashka meelaha kale",
+ "lowest": "Ugu hooseeya",
  "indep": "Shaybaar ka baxsan isbitaalka",
  "hospital": "Shaybaarka isbitaalka",
  "upTo": "Wuxuu gaari karaa ilaa {a}",
@@ -81,5 +79,14 @@
  "care": "Waxa kale ee qorshahani caymiyo",
  "choose": "Mid dooro",
  "p_list": "Liis dhakhtar ayaan hayaa",
- "included": "Baaritaannada ku jira: {list}."
+ "included": "Baaritaannada ku jira: {list}.",
+ "expected": "Kharashka la filayo",
+ "highest": "Ugu sarreeya",
+ "places": "Kharashka meel kasta",
+ "skip": "Ka bood",
+ "skipped": "Waa laga booday",
+ "showPrices": "I tus qiimaha",
+ "fullPrice": "Kani waa qiimaha buuxa, caymiska ka hor. Dooro qorshahaaga si aad u aragto qaybtaada.",
+ "asCheckup": "Waxaa la muujiyay baaritaannada caadiga ah.",
+ "howRange": "Ugu hooseeya waa qiimaha ugu fiican ee aan ka helnay liisaska shirkadaha caymiska ee shaybaar ka baxsan isbitaalka. La filayo waa qiimaha caadiga ah ee shaybaarradaas. Ugu sarreeya waa shaybaar isbitaal oo qaali ah."
 }

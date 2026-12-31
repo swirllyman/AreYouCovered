@@ -33,3 +33,17 @@ t('published lab rates are used where we have them', () => {
   a.deepEqual(sitesFor('kpwa', four, PUBLISHED).map(x => x.key), ['indep', 'hospital']);
 });
 t('a lab with no rate for a test is left out', () => a.deepEqual(sitesFor('ambetter', [TESTS.find(x => x.id === 'strep')], PUBLISHED).map(x => x.name || x.key), ['Labcorp', 'hospital']));
+const { range } = require('../calc.js');
+t('lowest <= expected <= highest, for every plan, insurer and test set', () => {
+  const { PRESETS } = require('../plans.js'), full = { ins: 'skip', lab: 'z', ded: Infinity, max: Infinity };
+  for (const p of [...PLANS, full]) for (const ids of Object.values(PRESETS)) for (const used of [null, 0, p.ded]) {
+    if (p === full && used !== 0) continue;
+    const r = range(sitesFor(p.ins, ids.map(i => TESTS.find(x => x.id === i)), PUBLISHED).map(x => ({ ...x, e: estimate(p, x.tests, { site: x.site, used }) })));
+    a.ok(r.low.e.low <= r.expected + 1e-9 && r.expected <= r.high.e.high + 1e-9 && Number.isFinite(r.high.e.high), p.id);
+  }
+});
+t('no plan: the full price', () => {
+  const four = ['lipid', 'cmp', 'cbc', 'a1c'].map(id => TESTS.find(x => x.id === id));
+  const r = range(sitesFor('skip', four, PUBLISHED).map(x => ({ ...x, e: estimate({ lab: 'z', ded: Infinity, max: Infinity }, x.tests, { site: x.site, used: 0 }) })));
+  near(r.low.e.low, 8.21 + 6.47 + 4.76 + 5.95); near(r.expected, 34.89); near(r.high.e.high, 521.35);
+});
