@@ -4,6 +4,8 @@ Static web app, no build step. Serve the folder with any web server, for example
 
 - `plans.js`: the 81 plans certified for Washington Healthplanfinder in 2027, and prices for 12 lab tests.
 - `calc.js`: the cost rules. Test with `node tests/calc.test.js`.
+- `reader.js`: reads an uploaded insurance card or Summary of Benefits and Coverage, entirely in the browser. Test with `node tests/reader.test.js`.
+- `vendor/`: the PDF and photo readers it uses, loaded only when a file is uploaded.
 - `app.js`, `style.css`, `index.html`: the page.
 - `lang/*.json`: one file per language. Copy `en.json`, translate the values, and add the code to `LANGS` in `app.js`.
 

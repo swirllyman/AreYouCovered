@@ -16,7 +16,7 @@ function payOnce(plan, prices, { used, perTest }) {
   else if (c.kind === 'q') pay = total * c.n / 100;
   else {
     const ded = Math.min(total, dedLeft);
-    pay = ded + (c.kind === 'p' ? (total - ded) * c.n / 100 : 0); // 'z' pays nothing after the deductible
+    pay = ded + (c.kind === 'p' ? (total - ded) * c.n / 100 : c.kind === 'd' ? Math.min(c.n, total - ded) : 0); // 'z' pays nothing after the deductible
   }
   return Math.min(pay, maxLeft);
 }
